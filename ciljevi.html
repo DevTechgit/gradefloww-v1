@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ciljevi | GradeFlow</title>
+  <link rel="icon" href="slike/znak.svg">
+  <link rel="stylesheet" href="css/stil.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/sql.js@1.14.1/dist/sql-wasm.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/podaci.js"></script>
+  <script defer src="js/aplikacija.js"></script>
+</head>
+<body class="provjera" data-page="ciljevi">
+  <div id="pristup">
+    <div class="kartica">
+      <div class="znak"><img src="slike/znak.svg" alt="" width="33" height="33">GradeFlow</div>
+      <p id="provjera" role="status">Provjeravam prijavu…</p>
+      <button id="ponovi" type="button" hidden>Pokušaj ponovo</button>
+      <noscript>Uključi JavaScript da pokreneš GradeFlow.</noscript>
+    </div>
+  </div>
+
+  <div id="aplikacija" hidden>
+    <!-- Svaki link otvara zaseban HTML fajl. -->
+    <aside>
+      <a class="znak" href="index.html"><img src="slike/znak.svg" alt="" width="33" height="33">GradeFlow</a>
+      <nav aria-label="Glavna navigacija">
+        <a href="index.html">Pregled</a>
+        <a href="predmeti.html">Predmeti</a>
+        <a href="ciljevi.html" aria-current="page">Ciljevi</a>
+        <a href="postavke.html">Postavke</a>
+      </nav>
+      <p class="pohrana">Podaci su na ovom uređaju</p>
+    </aside>
+    <header>
+      <div class="datum"> <span id="danas"></span></div>
+      <button id="promijeni-temu" type="button">Sistemska</button>
+    </header>
+
+    <!-- Ovdje počinje sadržaj ove stranice. -->
+    <main>
+      <div class="naslov">
+        <div>
+          <h1>Ciljevi</h1>
+          <p>Odredi koji opći prosjek želiš postići.</p>
+        </div>
+      </div>
+      <p id="poruka" role="status" aria-live="polite"></p>
+
+      <div class="raspored-cilja">
+        <section class="kartica">
+          <h2>Napredak prema cilju</h2>
+          <dl>
+            <div>
+              <dt>Trenutni prosjek</dt>
+              <dd id="opci-prosjek">–</dd>
+            </div>
+            <div>
+              <dt>Cilj</dt>
+              <dd id="cilj">–</dd>
+            </div>
+            <div><dt id="naziv-razlike">Razlika</dt><dd id="razlika">–</dd></div>
+          </dl>
+          <div class="red">
+            <strong id="stanje-cilja">Još nema ocjena</strong>
+            <span class="procenat" id="procenat">0%</span>
+          </div>
+          <progress aria-label="Napredak prema cilju" max="100" value="0"></progress>
+          <p id="opis-cilja">Dodaj ocjenu da bi pratio napredak.</p>
+        </section>
+        <form id="obrazac-cilja" class="kartica" novalidate>
+          <h2>Postavi cilj</h2>
+          <label for="unos-cilja">Željeni prosjek</label>
+          <input id="unos-cilja" type="number" min="1" max="5" step="0.01" aria-describedby="raspon" required>
+          <p id="raspon">Unesi broj od 1,00 do 5,00.</p>
+          <button class="glavno">Sačuvaj cilj</button>
+        </form>
+      </div>
+      <section class="kartica objasnjenje">
+        <h2>Kako se računa opći prosjek?</h2>
+        <p>Prosjek svakog predmeta zaokružujemo na najbližu cijelu ocjenu. Tako 4,50 postaje 5.
+          Opći prosjek računamo iz tih ocjena. Svaki predmet ima jednaku težinu.
+          Predmeti bez ocjena ne ulaze u prosjek.</p>
+      </section>
+    </main>
+    <footer>Zaključne ocjene su procjene. Službene ocjene utvrđuje škola.</footer>
+  </div>
+</body>
+</html>

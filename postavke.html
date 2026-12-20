@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postavke | GradeFlow</title>
+  <link rel="icon" href="slike/znak.svg">
+  <link rel="stylesheet" href="css/stil.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/sql.js@1.14.1/dist/sql-wasm.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/podaci.js"></script>
+  <script defer src="js/aplikacija.js"></script>
+</head>
+<body class="provjera" data-page="postavke">
+  <div id="pristup">
+    <div class="kartica">
+      <div class="znak"><img src="slike/znak.svg" alt="" width="33" height="33">GradeFlow</div>
+      <p id="provjera" role="status">Provjeravam prijavu…</p>
+      <button id="ponovi" type="button" hidden>Pokušaj ponovo</button>
+      <noscript>Uključi JavaScript da pokreneš GradeFlow.</noscript>
+    </div>
+  </div>
+
+  <div id="aplikacija" hidden>
+    <!-- Svaki link otvara zaseban HTML fajl. -->
+    <aside>
+      <a class="znak" href="index.html"><img src="slike/znak.svg" alt="" width="33" height="33">GradeFlow</a>
+      <nav aria-label="Glavna navigacija">
+        <a href="index.html">Pregled</a>
+        <a href="predmeti.html">Predmeti</a>
+        <a href="ciljevi.html">Ciljevi</a>
+        <a href="postavke.html" aria-current="page">Postavke</a>
+      </nav>
+      <p class="pohrana">Podaci su na ovom uređaju</p>
+    </aside>
+    <header>
+      <div class="datum"> <span id="danas"></span></div>
+      <button id="promijeni-temu" type="button">Sistemska</button>
+    </header>
+
+    <!-- Ovdje počinje sadržaj ove stranice. -->
+    <main>
+      <div class="naslov">
+        <div>
+          <h1>Postavke</h1>
+          <p>Prilagodi izgled aplikacije i upravljaj podacima.</p>
+        </div>
+      </div>
+      <p id="poruka" role="status" aria-live="polite"></p>
+
+      <section class="kartica red racun">
+        <div>
+          <h2>Moj račun</h2>
+          <p id="email-korisnika"></p>
+        </div>
+        <button id="odjava" type="button">Odjavi se</button>
+      </section>
+      <section class="kartica">
+        <h2 id="izgled">Izgled</h2>
+        <p>Sistemska tema prati postavke tvog uređaja.</p>
+        <div class="izbori" role="group" aria-labelledby="izgled">
+          <label><input type="radio" name="tema" value="svijetla">Svijetla</label>
+          <label><input type="radio" name="tema" value="tamna">Tamna</label>
+          <label><input type="radio" name="tema" value="sistemska">Sistemska</label>
+        </div>
+      </section>
+      <section class="kartica">
+        <h2>Podaci i rezervne kopije</h2>
+        <div class="postavka">
+          <div>
+            <h3>Izvoz podataka</h3>
+            <p>Preuzmi predmete, ocjene i postavke u JSON fajlu.</p>
+          </div>
+          <button id="izvezi">Izvezi JSON</button>
+        </div>
+        <div class="postavka">
+          <div>
+            <h3>Uvoz podataka</h3>
+            <p>Zamijeni trenutne podatke rezervnom kopijom.</p>
+          </div>
+          <input type="file" id="fajl" aria-label="Rezervna kopija aplikacije GradeFlow" accept=".json,application/json" hidden>
+          <button id="uvezi">Uvezi JSON</button>
+        </div>
+        <div class="postavka">
+          <div>
+            <h3>Obriši podatke</h3>
+            <p>Obriši sve predmete i ocjene te vrati početne postavke.</p>
+          </div>
+          <button class="opasno" id="obrisi">Obriši podatke</button>
+        </div>
+      </section>
+      <section class="kartica objasnjenje">
+        <h2>Privatnost</h2>
+        <p>Supabase upravlja prijavom. Predmeti, ocjene i postavke čuvaju se za svaki račun posebno u ovom pregledniku. Odjava ih ne briše.
+          Prije brisanja podataka ili promjene preglednika preuzmi rezervnu kopiju.</p>
+      </section>
+    </main>
+    <footer>Zaključne ocjene su procjene. Službene ocjene utvrđuje škola.</footer>
+  </div>
+</body>
+</html>

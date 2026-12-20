@@ -1,0 +1,625 @@
+/* 1. Boje za cijelu stranicu */
+:root {
+  --pozadina: #f5f7fc;
+  --kartica: white;
+  --tekst: #19243a;
+  --sporedni-tekst: #596881;
+  --rub: #dce2ed;
+  --plava: #3155cf;
+  --nijansa: #ebf1ff;
+  --crvena: #b32543;
+}
+
+html[data-tema="tamna"] {
+  color-scheme: dark;
+  --pozadina: #101521;
+  --kartica: #192233;
+  --tekst: #edf2ff;
+  --sporedni-tekst: #b4c1d7;
+  --rub: #334155;
+  --plava: #9ab6ff;
+  --nijansa: #263859;
+  --crvena: #ff91a4;
+}
+
+
+/* 2. Tekst i razmaci */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  margin-left: 210px;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tekst);
+  background: var(--pozadina);
+}
+
+h1, h2, h3, p, dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+
+h2 {
+  font-size: 17px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+p, dt, footer, .datum {
+  color: var(--sporedni-tekst);
+}
+
+p {
+  margin-top: 4px;
+}
+
+a {
+  color: var(--plava);
+  text-decoration: none;
+}
+
+
+/* 3. Bočni meni */
+aside {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 210px;
+  background: var(--kartica);
+  border-right: 1px solid var(--rub);
+  padding: 18px;
+  overflow: auto;
+}
+
+.znak {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--tekst);
+}
+
+nav {
+  margin-top: 36px;
+}
+
+nav a {
+  display: block;
+  color: var(--sporedni-tekst);
+  font-weight: 600;
+  margin-bottom: 6px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+nav a:hover, nav a[aria-current] {
+  background: var(--nijansa);
+  color: var(--plava);
+}
+
+.pohrana {
+  margin-top: 30px;
+  font-size: 12px;
+}
+
+
+/* 4. Zajednički raspored */
+header, .red, .naslov, .postavka {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+header {
+  background: var(--kartica);
+  border-bottom: 1px solid var(--rub);
+  padding: 14px 32px;
+}
+
+#promijeni-temu {
+  text-transform: capitalize;
+}
+
+main, footer {
+  max-width: 1300px;
+  margin: auto;
+  padding: 24px 32px;
+}
+
+footer {
+  font-size: 12px;
+}
+
+.naslov {
+  margin-bottom: 22px;
+}
+
+.kartica {
+  min-width: 0;
+  background: var(--kartica);
+  border: 1px solid var(--rub);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 5px #172d5808;
+}
+
+.prazno {
+  padding: 44px 15px;
+  text-align: center;
+}
+
+#poruka {
+  position: sticky;
+  top: 0;
+  color: var(--plava);
+  background: var(--pozadina);
+  font-weight: 600;
+  line-height: 3;
+}
+
+#poruka.greska, .opasno {
+  color: var(--crvena);
+}
+
+
+/* 5. Obrasci i dugmad */
+button, .dugme, input, select {
+  color: var(--tekst);
+  background: var(--kartica);
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--rub);
+  border-radius: 10px;
+}
+
+button, .dugme {
+  cursor: pointer;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background 0.2s ease-in-out;
+}
+
+button:hover, .dugme:hover, a.kartica:hover {
+  border-color: var(--plava);
+}
+
+.glavno, button.odabrano {
+  color: white;
+  background: #3659da;
+}
+
+.glavno:hover {
+  background: #2443b3;
+}
+
+:focus-visible {
+  outline: 3px solid var(--plava);
+  outline-offset: 2px;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+.kontrole {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  margin-top: 10px;
+}
+
+.kontrole label {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+}
+
+
+/* 6. Kartice pregleda */
+.sazetak, .pregled, #spisak-predmeta, .raspored-cilja {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.sazetak {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  margin-bottom: 18px;
+}
+
+.sazetak h2 {
+  font-size: 14px;
+}
+
+.broj {
+  font-size: 32px;
+  font-weight: bold;
+  color: inherit;
+}
+
+.broj small {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.istaknuto {
+  background: #3659da;
+  color: white;
+}
+
+.procenat {
+  color: var(--plava);
+  font-weight: bold;
+}
+
+.pregled {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+progress {
+  width: 100%;
+  min-width: 0;
+  height: 12px;
+  accent-color: var(--plava);
+}
+
+#kretanje, #trake {
+  margin-top: 18px;
+  min-height: 185px;
+}
+
+#kretanje svg {
+  width: 100%;
+  height: 164px;
+}
+
+#kretanje text {
+  fill: var(--sporedni-tekst);
+  font-size: 12px;
+}
+
+#kretanje line {
+  stroke: var(--rub);
+}
+
+#kretanje polyline, #kretanje circle {
+  stroke: var(--plava);
+  stroke-width: 3px;
+  fill: none;
+}
+
+#kretanje circle {
+  fill: var(--kartica);
+}
+
+.traka {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr) 38px;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.traka progress {
+  accent-color: #13877e;
+}
+
+table {
+  width: 100%;
+  margin-top: 15px;
+  text-align: left;
+  table-layout: fixed;
+}
+
+td, th {
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--rub);
+}
+
+th {
+  font-size: 12px;
+  color: var(--sporedni-tekst);
+}
+
+.ocjena {
+  display: inline-block;
+  margin: 3px;
+  padding: 5px 9px;
+  color: var(--plava);
+  background: var(--nijansa);
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.posljednji-unos {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rub);
+}
+
+.posljednji-unos p, .uputa {
+  font-size: 12px;
+}
+
+td, th, .traka, .posljednji-unos, h2 {
+  overflow-wrap: anywhere;
+}
+
+
+/* 7. Predmeti, ciljevi i postavke */
+#spisak-predmeta, .objasnjenje, .izbori, #obrazac-cilja button, #obrazac-cilja label, main > section.kartica {
+  margin-top: 18px;
+}
+
+.naslov-predmeta {
+  flex-wrap: wrap;
+}
+
+.naslov-predmeta h2 {
+  margin-right: auto;
+}
+
+.naslov-predmeta button {
+  font-size: 13px;
+  padding: 7px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 14px 0;
+  border-top: 1px solid var(--rub);
+  border-bottom: 1px solid var(--rub);
+}
+
+dd {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+dt {
+  font-size: 13px;
+}
+
+.izbori {
+  display: flex;
+  gap: 18px;
+}
+
+.izbori input {
+  display: inline;
+  width: auto;
+  accent-color: var(--plava);
+}
+
+.postavka {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rub);
+}
+
+[hidden] {
+  display: none;
+}
+
+
+/* 8. Manji ekrani */
+@media (max-width: 1160px) {
+  .sazetak {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
+@media (max-width: 1030px) {
+  body {
+    margin: 0;
+  }
+
+  aside {
+    position: static;
+    width: 100%;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+
+  .pohrana, .datum {
+    display: none;
+  }
+
+  header {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 12px;
+    border: none;
+  }
+
+}
+@media (max-width: 830px) {
+  .pregled, #spisak-predmeta, .raspored-cilja {
+    grid-template-columns: 1fr;
+  }
+
+}
+@media (max-width: 580px) {
+  main, footer, .kartica, aside {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .naslov, .postavka {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .sazetak {
+    gap: 10px;
+  }
+
+  .sazetak h2, nav a, td, th {
+    font-size: 12px;
+  }
+
+  nav a {
+    padding: 6px;
+  }
+
+  .broj {
+    font-size: 25px;
+  }
+
+  .izbori {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  #dodaj-predmet .kontrole {
+    display: grid;
+  }
+
+}
+@media (max-width: 390px) {
+  .znak {
+    font-size: 17px;
+  }
+
+  nav a {
+    padding: 4px;
+    font-size: 11px;
+  }
+
+  .kontrole button {
+    padding: 9px;
+  }
+
+  .kontrole label {
+    min-width: 0;
+  }
+
+  .broj small {
+    font-size: 11px;
+  }
+
+  .sazetak .red {
+    flex-wrap: wrap;
+  }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .dugme {
+    transition: none;
+  }
+
+}
+
+/* Duži nazivi dugmadi na telefonu */
+@media (max-width: 580px) {
+  .kontrole {
+    flex-wrap: wrap;
+  }
+
+  .kontrole label {
+    min-width: 120px;
+  }
+
+  .izbori {
+    flex-wrap: wrap;
+  }
+
+  #promijeni-temu {
+    font-size: 13px;
+  }
+}
+
+/* 9. Prijava i registracija */
+body.provjera {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+#pristup {
+  width: min(100%, 410px);
+  min-width: 0;
+}
+
+#pristup .kartica {
+  padding: clamp(20px, 6vw, 34px);
+}
+
+#pristup .znak {
+  margin-bottom: 24px;
+}
+
+#obrazac-prijave label, #ponovi, #poruka-prijave:not(:empty) {
+  margin-top: 16px;
+}
+
+#posalji-prijavu {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.promjena-obrasca {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--sporedni-tekst);
+}
+
+#promijeni-obrazac {
+  padding: 7px 3px;
+  border: none;
+  color: var(--plava);
+}
+
+#promijeni-obrazac:hover {
+  text-decoration: underline;
+}
+
+#poruka-prijave.greska {
+  color: var(--crvena);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.racun {
+  flex-wrap: wrap;
+}
+
+#email-korisnika {
+  overflow-wrap: anywhere;
+}

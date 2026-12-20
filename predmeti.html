@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predmeti | GradeFlow</title>
+  <link rel="icon" href="slike/znak.svg">
+  <link rel="stylesheet" href="css/stil.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/sql.js@1.14.1/dist/sql-wasm.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/podaci.js"></script>
+  <script defer src="js/aplikacija.js"></script>
+</head>
+<body class="provjera" data-page="predmeti">
+  <div id="pristup">
+    <div class="kartica">
+      <div class="znak"><img src="slike/znak.svg" alt="" width="33" height="33">GradeFlow</div>
+      <p id="provjera" role="status">Provjeravam prijavu…</p>
+      <button id="ponovi" type="button" hidden>Pokušaj ponovo</button>
+      <noscript>Uključi JavaScript da pokreneš GradeFlow.</noscript>
+    </div>
+  </div>
+
+  <div id="aplikacija" hidden>
+    <!-- Svaki link otvara zaseban HTML fajl. -->
+    <aside>
+      <a class="znak" href="index.html"><img src="slike/znak.svg" alt="" width="33" height="33">GradeFlow</a>
+      <nav aria-label="Glavna navigacija">
+        <a href="index.html">Pregled</a>
+        <a href="predmeti.html" aria-current="page">Predmeti</a>
+        <a href="ciljevi.html">Ciljevi</a>
+        <a href="postavke.html">Postavke</a>
+      </nav>
+      <p class="pohrana">Podaci su na ovom uređaju</p>
+    </aside>
+    <header>
+      <div class="datum"> <span id="danas"></span></div>
+      <button id="promijeni-temu" type="button">Sistemska</button>
+    </header>
+
+    <!-- Ovdje počinje sadržaj ove stranice. -->
+    <main>
+      <div class="naslov">
+        <div>
+          <h1>Predmeti</h1>
+          <p>Dodaj predmete i upiši svoje ocjene.</p>
+        </div>
+      </div>
+      <p id="poruka" role="status" aria-live="polite"></p>
+
+      <form class="kartica" id="dodaj-predmet" novalidate>
+        <label for="naziv-predmeta">Naziv predmeta</label>
+        <div class="kontrole">
+          <input id="naziv-predmeta" placeholder="npr. Matematika" maxlength="60" required>
+          <button class="glavno">Dodaj predmet</button>
+        </div>
+      </form>
+      <div id="spisak-predmeta"></div>
+      <div id="nema-predmeta" class="kartica prazno">
+        <h2>Još nema predmeta</h2>
+        <p>Prvo unesi naziv predmeta. Zatim možeš dodati ocjene od 1 do 5.</p>
+      </div>
+
+      <!-- Za svaki predmet pravimo kopiju ove kartice. -->
+      <template id="kartica-predmeta">
+        <article class="kartica" tabindex="-1">
+          <div class="red naslov-predmeta">
+            <h2></h2>
+            <button class="preimenuj" aria-label="Preimenuj predmet">Preimenuj</button>
+            <button class="ukloni opasno" aria-label="Obriši predmet">Obriši</button>
+          </div>
+          <form class="obrazac-naziva" hidden novalidate>
+            <label>Naziv predmeta<input maxlength="60" required></label>
+            <div class="kontrole">
+              <button class="glavno">Sačuvaj naziv</button>
+              <button type="button" class="odustani">Odustani</button>
+            </div>
+          </form>
+          <dl>
+            <div>
+              <dt>Ocjene</dt>
+              <dd class="kolicina"></dd>
+            </div>
+            <div>
+              <dt>Prosjek</dt>
+              <dd class="prosjek"></dd>
+            </div>
+            <div>
+              <dt>Procjena zaključne</dt>
+              <dd class="zakljucna"></dd>
+            </div>
+          </dl>
+          <div class="ocjene"></div>
+          <p class="uputa"></p>
+          <form class="obrazac-ocjene" novalidate>
+            <div class="kontrole">
+              <label>Ocjena
+                <select required>
+                  <option value="">Odaberi</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                </select>
+              </label>
+              <button class="glavno">Dodaj ocjenu</button>
+            </div>
+            <div class="kontrole radnje" hidden>
+              <button type="button" class="odustani">Odustani</button>
+              <button type="button" class="obrisi-ocjenu opasno">Obriši ocjenu</button>
+            </div>
+          </form>
+        </article>
+      </template>
+    </main>
+    <footer>Zaključne ocjene su procjene. Službene ocjene utvrđuje škola.</footer>
+  </div>
+</body>
+</html>

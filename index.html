@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pregled | GradeFlow</title>
+  <link rel="icon" href="slike/znak.svg">
+  <link rel="stylesheet" href="css/stil.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/sql.js@1.14.1/dist/sql-wasm.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/podaci.js"></script>
+  <script defer src="js/aplikacija.js"></script>
+</head>
+<body class="provjera" data-page="pregled">
+  <div id="pristup">
+    <div class="kartica">
+      <div class="znak"><img src="slike/znak.svg" alt="" width="33" height="33">GradeFlow</div>
+      <p id="provjera" role="status">Provjeravam prijavu…</p>
+      <button id="ponovi" type="button" hidden>Pokušaj ponovo</button>
+      <noscript>Uključi JavaScript da pokreneš GradeFlow.</noscript>
+      <form id="obrazac-prijave" method="post" hidden>
+        <h1 id="naslov-prijave">Prijava</h1>
+        <label for="email">E-mail adresa</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+
+        <label for="lozinka">Lozinka</label>
+        <input id="lozinka" name="lozinka" type="password" autocomplete="current-password" required>
+        <p id="uputa-lozinke" hidden>Koristi najmanje 6 znakova.</p>
+        <p id="poruka-prijave" role="status"></p>
+
+        <button class="glavno" id="posalji-prijavu" type="submit">Prijavi se</button>
+        <div class="promjena-obrasca">
+          <span id="pitanje">Nemaš račun?</span>
+          <button id="promijeni-obrazac" type="button">Registruj se</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="aplikacija" hidden>
+    <!-- Svaki link otvara zaseban HTML fajl. -->
+    <aside>
+      <a class="znak" href="index.html"><img src="slike/znak.svg" alt="" width="33" height="33">GradeFlow</a>
+      <nav aria-label="Glavna navigacija">
+        <a href="index.html" aria-current="page">Pregled</a>
+        <a href="predmeti.html">Predmeti</a>
+        <a href="ciljevi.html">Ciljevi</a>
+        <a href="postavke.html">Postavke</a>
+      </nav>
+      <p class="pohrana">Podaci su na ovom uređaju</p>
+    </aside>
+    <header>
+      <div class="datum"> <span id="danas"></span></div>
+      <button id="promijeni-temu" type="button">Sistemska</button>
+    </header>
+
+    <!-- Ovdje počinje sadržaj ove stranice. -->
+    <main>
+      <div class="naslov">
+        <div>
+          <h1>Pregled</h1>
+          <p>Prati svoje ocjene i napredak tokom školske godine.</p>
+        </div>
+        <a class="dugme glavno" id="brzo-dodaj" href="predmeti.html"> <span>Dodaj predmet</span></a>
+      </div>
+      <p id="poruka" role="status" aria-live="polite"></p>
+
+      <section class="sazetak" aria-label="Pregled uspjeha">
+        <div class="kartica istaknuto">
+          <h2>Procijenjeni prosjek</h2>
+          <p class="broj"><span id="opci-prosjek">–</span> <small>/ 5,00</small></p>
+        </div>
+        <div class="kartica">
+          <h2>Predmeti</h2>
+          <p id="broj-predmeta" class="broj">0</p>
+        </div>
+        <div class="kartica">
+          <h2>Broj ocjena</h2>
+          <p id="broj-ocjena" class="broj">0</p>
+        </div>
+        <a class="kartica" href="ciljevi.html">
+          <h2>Željeni prosjek </h2>
+          <div class="red">
+            <span class="broj" id="cilj">–</span>
+            <span class="procenat" id="procenat">0%</span>
+          </div>
+          <progress aria-label="Napredak prema cilju" max="100" value="0"></progress>
+        </a>
+      </section>
+
+      <div class="pregled">
+        <section class="kartica">
+          <h2>Kretanje prosjeka</h2>
+          <p>Prosjek svih ocjena nakon svakog unosa</p>
+          <div id="kretanje">
+            <div class="prazno">
+              <p>Dodaj prvu ocjenu za prikaz grafikona.</p>
+            </div>
+          </div>
+        </section>
+        <section class="kartica">
+          <h2>Prosjek po predmetima</h2>
+          <p>Aritmetička sredina ocjena od 1 do 5</p>
+          <div id="trake">
+            <div class="prazno">
+              <p>Prosjek predmeta prikazuje se nakon prve ocjene.</p>
+            </div>
+          </div>
+        </section>
+        <section class="kartica pregled-predmeta">
+          <div class="red">
+            <h2>Pregled predmeta</h2>
+            <a class="veza" href="predmeti.html">Uredi </a>
+          </div>
+          <table hidden>
+            <thead>
+              <tr>
+                <th>Predmet</th>
+                <th>Ocjene</th>
+                <th>Prosjek</th>
+                <th>Procjena zaključne</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="prazno">
+              <p>Ovdje ćeš vidjeti predmete koje dodaš.</p>
+            </div>
+        </section>
+        <section class="kartica">
+          <h2>Posljednje ocjene</h2>
+          <div id="posljednje">
+            <div class="prazno">
+              <p>Ovdje ćeš vidjeti nedavno dodane ocjene.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>Zaključne ocjene su procjene. Službene ocjene utvrđuje škola.</footer>
+  </div>
+</body>
+</html>
